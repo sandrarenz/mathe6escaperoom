@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="moderne">
+  <title>Rettet den Weihnachtsschlitten – Die verschlossene Wichtelwerkstatt</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Moderne) */
+      --background: #f4ecdc;
+      --surface-container-low: #fbf6ea;
+      --surface-container: #e9dcc0;
+      --surface-container-high: #e0cfaa;
+
+      /* Ink */
+      --on-surface: #2b2a26;
+      --on-surface-variant: #55524a;
+
+      /* Rules */
+      --outline: #2b2a26;
+      --outline-variant: #d9cdb3;
+
+      /* Accents */
+      --primary: #1f6f6b;
+      --on-primary: #ffffff;
+      --primary-container: #bcd9d2;
+      --on-primary-container: #17504d;
+      --secondary: #ad431b;
+      --tertiary: #e0a526;
+      --error: #9a1f3a;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f6f6b;
+      --data-2: #d9572b;
+      --data-3: #a87710;
+      --data-4: #6b4a2e;
+      --data-context: #a39880;
+
+      /* Fonts */
+      --font-headline: 'DM Serif Display', serif;
+      --font-body: 'Lexend', sans-serif;
+      --font-label: 'Lexend', sans-serif;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-lg: 2.25rem 0.5rem 2.25rem 0.5rem;
+      --rounded-card: 1.5rem 0.5rem 1.5rem 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --ink-border: 2px solid var(--outline);
+      --hairline-border: 1px solid var(--outline-variant);
+      --leaf-mirror: 0.5rem 2.25rem 0.5rem 2.25rem;
+      --orb-r: 2.25rem;
+      --orb-r-small: 1.75rem;
+      --orb-clearance: 10rem;
+      --orbs:
+        radial-gradient(circle at calc(100% - 4.375rem) 4.5rem, color-mix(in srgb, var(--data-2) 90%, transparent) var(--orb-r-small), transparent calc(var(--orb-r-small) + 1px)),
+        radial-gradient(circle at calc(100% - 6.25rem) 3.625rem, color-mix(in srgb, var(--primary) 85%, transparent) var(--orb-r), transparent calc(var(--orb-r) + 1px)),
+        radial-gradient(circle at calc(100% - 8.75rem) 4.375rem, var(--tertiary) var(--orb-r), transparent calc(var(--orb-r) + 1px));
+
+      /* Semantic & Feedback tokens */
+      --positive: #1f6f6b;
+      --positive-container: #d2eae4;
+      --warning: #a87710;
+      --warning-container: #f4e2b8;
+      --error-container: #f7dbe2;
+      --mustard-wash: color-mix(in srgb, var(--tertiary) 45%, var(--background));
+      --sage-wash: var(--primary-container);
+      --focus: #1f6f6b;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.85rem, 1.4rem + 1.5vw, 2.65rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Component sizes */
+      --touch-min: 2.75rem;
+      --focus-ring: 0 0 0 3px var(--focus);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Title block with Moderne orbs */
+    .title-block {
+      background-color: var(--background);
+      background-image: var(--orbs);
+      background-blend-mode: multiply;
+      background-repeat: no-repeat;
+      border-bottom: var(--ink-border);
+      padding: var(--space-lg) var(--space-lg) var(--space-xl);
+      position: relative;
+    }
+    .title-inner {
+      padding-inline-end: var(--orb-clearance);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      background: var(--on-surface);
+      color: var(--background);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-md);
+      font-variant-numeric: tabular-nums;
+    }
+    h1.display {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h1.display .accent-word {
+      color: var(--secondary);
+    }
+    .lede {
+      margin: 0;
+      max-width: 62ch;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    /* Buttons (Moderne pills) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: var(--touch-min);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--secondary) 85%, var(--outline));
+      border-color: color-mix(in srgb, var(--secondary) 85%, var(--outline));
+    }
+    .btn-tertiary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--ink-border);
+    }
+    .btn-tertiary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border: var(--ink-border);
+      border-color: var(--primary);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-sm {
+      min-height: var(--touch-min);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* Spickzettel / Merkblatt drawer */
+    .cheat-sheet {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: none;
+      animation: fadeSlideIn var(--dur-long) var(--ease-out);
+    }
+    .cheat-sheet.is-open {
+      display: block;
+    }
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .cheat-item {
+      background: var(--background);
+      border: var(--hairline-border);
+      border-radius: var(--rounded-card);
+      padding: var(--space-md);
+    }
+    .cheat-item h3 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .cheat-item p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+
+    /* Room Progress Strip */
+    .room-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .room-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: var(--touch-min);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--ink-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .room-pill:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .room-pill.is-active {
+      background: var(--on-surface);
+      color: var(--background);
+    }
+    .room-pill.is-solved {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .room-pill.is-active.is-solved {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--on-surface);
+    }
+    .room-pill:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      background: var(--surface-container);
+    }
+
+    /* Room Intro / Story Leaf Card */
+    .story-leaf {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background: var(--mustard-wash);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: center;
+      animation: fadeSlideIn var(--dur-long) var(--ease-out);
+    }
+    .story-leaf.alt-sage {
+      border-radius: var(--leaf-mirror);
+      background: var(--sage-wash);
+    }
+    .story-kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .story-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .story-text {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .story-art {
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-sm);
+    }
+
+    /* Task Cards Container */
+    .tasks-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .task-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-card);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .task-card.is-solved {
+      background: var(--positive-container);
+      border-color: var(--primary);
+    }
+    .task-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .task-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .task-status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .task-prompt {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    /* Math Expression Display */
+    .math-stage {
+      background: var(--background);
+      border: var(--hairline-border);
+      border-radius: var(--rounded-card);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .math-expr {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .math-target-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 500;
+    }
+
+    /* Stacked Fraction Typography */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      margin: 0 0.1em;
+    }
+    .frac .num {
+      padding: 0 0.3em 0.12em;
+      border-bottom: 2px solid currentColor;
+      text-align: center;
+    }
+    .frac .den {
+      padding: 0.14em 0.3em 0;
+      text-align: center;
+    }
+    .mixed {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.12em;
+      vertical-align: middle;
+    }
+    .mixed .whole {
+      font-weight: 600;
+    }
+    .paren-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25em;
+      padding: 0.15em 0.4em;
+      border-left: 2.5px solid var(--on-surface);
+      border-right: 2.5px solid var(--on-surface);
+      border-radius: 0.65rem;
+    }
+    .op {
+      font-weight: 600;
+      padding: 0 0.12em;
+    }
+
+    /* Wichtel-Tipp Box */
+    .tip-panel {
+      background: var(--warning-container);
+      border: var(--ink-border);
+      border-color: var(--warning);
+      border-radius: var(--rounded-card);
+      padding: var(--space-md);
+      color: var(--on-surface);
+      display: none;
+      gap: var(--space-sm);
+      align-items: flex-start;
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    .tip-panel.is-open {
+      display: flex;
+    }
+    .tip-panel strong {
+      color: var(--on-surface);
+    }
+
+    /* Bruchkärtchen Selection Grid */
+    .cards-wrapper {
+      container-type: inline-size;
+    }
+    .fraction-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    @container (max-width: 620px) {
+      .fraction-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .frac-card-btn {
+      min-height: 4.5rem;
+      padding: var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded-card);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 1.25rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .frac-card-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: translateY(-2px);
+    }
+    .frac-card-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .frac-card-btn.is-correct {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .frac-card-btn:disabled {
+      cursor: default;
+    }
+
+    /* Feedback Banner */
+    .feedback-box {
+      border-radius: var(--rounded-card);
+      padding: var(--space-md);
+      border: var(--ink-border);
+      display: none;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    .feedback-box.is-visible {
+      display: flex;
+    }
+    .feedback-box.is-error {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .feedback-box.is-success {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Lock Panel (Rooms 1 & 5) */
+    .lock-panel {
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lock-panel.is-unlocked {
+      background: var(--positive-container);
+      border-color: var(--primary);
+    }
+    .lock-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      margin: 0;
+      font-weight: 400;
+    }
+    .code-dials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: flex-end;
+    }
+    .digit-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .digit-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .digit-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs);
+      gap: var(--space-xs);
+    }
+    .step-btn {
+      width: var(--touch-min);
+      height: var(--touch-min);
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .step-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .digit-input {
+      width: 3.2rem;
+      height: var(--touch-min);
+      border: 0;
+      background: transparent;
+      text-align: center;
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      -moz-appearance: textfield;
+    }
+    .digit-input::-webkit-inner-spin-button,
+    .digit-input::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    /* Room Footer Next Action */
+    .room-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline-border);
+    }
+
+    /* Finale / Reward Screen */
+    .finale-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: fadeSlideIn var(--dur-long) var(--ease-out);
+    }
+    .finale-stage {
+      position: relative;
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      background: var(--on-primary-container);
+      color: var(--background);
+      overflow: hidden;
+      min-height: 260px;
+    }
+    #winter-canvas {
+      display: block;
+      width: 100%;
+      height: 260px;
+      min-height: 260px;
+    }
+    .finale-banner {
+      background: var(--mustard-wash);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .finale-banner h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .leaf-stat {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background: var(--mustard-wash);
+      color: var(--on-surface);
+    }
+    .leaf-stat:nth-child(even) {
+      border-radius: var(--leaf-mirror);
+      background: var(--sage-wash);
+    }
+    .leaf-stat .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .leaf-stat .stat-value {
+      font-family: var(--font-headline);
+      font-size: 2.25rem;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .leaf-stat .stat-note {
+      margin-top: var(--space-xs);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .title-block {
+        background-image: none;
+        padding: var(--space-md);
+      }
+      .title-inner {
+        padding-inline-end: 0;
+      }
+      .story-leaf {
+        grid-template-columns: 1fr;
+      }
+      .story-art {
+        display: none;
+      }
+      .code-dials {
+        gap: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="title-block">
+      <div class="title-inner">
+        <div class="kicker-row">
+          <span class="stamp">Mathe-Escape-Room · Klasse 6b</span>
+          <span class="chip" id="timer-chip" aria-live="off">
+            <i data-lucide="clock" width="15" height="15" aria-hidden="true"></i>
+            <span id="timer-display">20:00</span>
+          </span>
+          <span class="chip" id="progress-chip">0 von 5 Räumen frei</span>
+        </div>
+        <h1 class="display">Rettet den <span class="accent-word">Weihnachtsschlitten</span> – Die verschlossene Wichtelwerkstatt</h1>
+        <p class="lede">Ein Schneesturm hat alle fünf Sicherheitstüren der Wichtelwerkstatt verriegelt. Löst gemeinsam die Bruchrechen-Rätsel, knackt die Zahlencodes und befreit den Schlitten rechtzeitig vor dem Fest!</p>
+        <div class="header-actions">
+          <button type="button" class="btn btn-tertiary btn-sm" id="toggle-cheat-btn" onclick="toggleCheatSheet()">
+            <i data-lucide="book-open" width="16" height="16" aria-hidden="true"></i>
+            <span>Wichtel-Merkblatt</span>
+          </button>
+          <button type="button" class="btn btn-tertiary btn-sm" id="reset-btn" onclick="handleReset(this)">
+            <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+            <span>Neu starten</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="cheat-sheet" id="cheat-sheet" aria-label="Wichtel-Merkblatt zur Bruchrechnung">
+      <div class="task-header">
+        <h2 class="story-title" style="margin:0;">Wichtel-Merkblatt: Brüche sicher addieren &amp; subtrahieren</h2>
+        <button type="button" class="btn btn-tertiary btn-sm" onclick="toggleCheatSheet()">Schließen</button>
+      </div>
+      <div class="cheat-grid">
+        <div class="cheat-item">
+          <h3>1. Gleichnamig machen &amp; Kürzen</h3>
+          <p>Nur Brüche mit demselben Nenner darfst du direkt addieren oder subtrahieren. Zähler plus/minus Zähler, der Nenner bleibt! Am Schluss immer so weit wie möglich kürzen.</p>
+        </div>
+        <div class="cheat-item">
+          <h3>2. Gemischte Zahlen</h3>
+          <p>Du kannst Ganze und Brüche getrennt rechnen – oder vorher in unechte Brüche umwandeln. Wenn beim Minusrechnen der erste Bruch zu klein ist, leihe dir ein Ganzes!</p>
+        </div>
+        <div class="cheat-item">
+          <h3>3. Doppelzeichen in Klammern</h3>
+          <p><strong>Gleiche Zeichen</strong> direkt hintereinander ergeben <strong>Plus</strong>: +(+) = + und −(−) = +.<br><strong>Ungleiche Zeichen</strong> ergeben <strong>Minus</strong>: +(−) = − und −(+) = −.</p>
+        </div>
+        <div class="cheat-item">
+          <h3>4. Minusklammerregel</h3>
+          <p>Steht ein <strong>Minus</strong> vor einer Klammer mit mehreren Brüchen, drehen sich beim Weglassen der Klammer <strong>alle Rechenzeichen darin um</strong>: a − (b + c) = a − b − c und a − (b − c) = a − b + c.</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="room-nav" id="room-nav" aria-label="Räume der Wichtelwerkstatt"></nav>
+
+    <main id="room-stage" aria-live="polite"></main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================
+       HILFSFUNKTIONEN MATHEMATIK & DARSTELLUNG
+       ========================= */
+    function f(n, d) {
+      return `<span class="frac" aria-label="${n} durch ${d}"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+    }
+    function m(w, n, d) {
+      return `<span class="mixed" aria-label="${w} und ${n} durch ${d}"><span class="whole">${w}</span>${f(n, d)}</span>`;
+    }
+    function op(sym) {
+      return `<span class="op">${sym}</span>`;
+    }
+    function pg(inner) {
+      return `<span class="paren-group">${inner}</span>`;
+    }
+
+    /* =========================
+       DATEN DER 5 RÄUME
+       ========================= */
+    const ROOMS = [
+      {
+        id: 1,
+        shortTitle: `1. Backstube`,
+        title: `Raum 1: Die Plätzchen-Backstube`,
+        topic: `Positive Brüche & Kürzen`,
+        type: `code`,
+        code: `527`,
+        story: `Es riecht herrlich nach Zimt und Vanille, doch die schwere Eichentür zur nächsten Halle klemmt! Oberwichtel Zimtstern hat das Zahlenschloss am Backofen auf einen dreistelligen Bruch-Code eingestellt. Berechne die drei Zutaten, kürze jedes Ergebnis vollständig und gib den Code ein.`,
+        artType: `cookie`,
+        altStyle: false,
+        tasks: [
+          {
+            id: `r1t1`,
+            label: `Zutat A · 1. Codeziffer`,
+            prompt: `Für den Vanillekipferl-Teig wiegt Zimtstern erst drei Achtel und dann noch ein Viertel Kilogramm Mehl ab. Wie viel Mehl ist in der Schüssel?`,
+            exprHtml: `${f(3, 8)} ${op(`+`)} ${f(1, 4)} ${op(`=`)} ?`,
+            targetNote: `1. Ziffer = Zähler des gekürzten Bruchs`,
+            tip: `Die Nenner 8 und 4 sind noch unterschiedlich. Erweitere ${f(1, 4)} mit 2 auf Achtel, dann kannst du die Zähler einfach addieren.`
+          },
+          {
+            id: `r1t2`,
+            label: `Zutat B · 2. Codeziffer`,
+            prompt: `In der Kanne waren elf Zwölftel Liter Milch. Für die Zuckerglasur gießt Zimtstern fünf Zwölftel Liter wieder ab. Wie viel Milch bleibt übrig?`,
+            exprHtml: `${f(11, 12)} ${op(`−`)} ${f(5, 12)} ${op(`=`)} ?`,
+            targetNote: `2. Ziffer = Nenner des gekürzten Bruchs`,
+            tip: `Ziehe die Zähler ab: 11 − 5 = 6. Danach musst du ${f(6, 12)} noch vollständig kürzen! Welcher Nenner bleibt dann übrig?`
+          },
+          {
+            id: `r1t3`,
+            label: `Zutat C · 3. Codeziffer`,
+            prompt: `Für die Geheim-Streusel mischt Zimtstern elf Achtzehntel Becher Zucker mit einem Sechstel Becher Kakaopulver.`,
+            exprHtml: `${f(11, 18)} ${op(`+`)} ${f(1, 6)} ${op(`=`)} ?`,
+            targetNote: `3. Ziffer = Zähler des gekürzten Bruchs`,
+            tip: `Erweitere ${f(1, 6)} mit 3 auf Achtzehntel. Addiere die Zähler und kürze das Ergebnis danach durch 2!`
+          }
+        ]
+      },
+      {
+        id: 2,
+        shortTitle: `2. Geschenkpapier`,
+        title: `Raum 2: Das Geschenkpapier-Lager`,
+        topic: `Ungleichnamige Brüche & gemischte Zahlen`,
+        type: `cards`,
+        story: `Klack – die Backstube ist offen! Im Geschenkpapier-Lager türmen sich glänzende Papierrollen vor der Tür. Wichtel Flick muss die genauen Restlängen zusammenrechnen, damit alle Pakete schön verpackt werden. Klicke bei jeder Aufgabe das passende Bruchkärtchen an!`,
+        artType: `gift`,
+        altStyle: true,
+        tasks: [
+          {
+            id: `r2t1`,
+            label: `Rolle 1 · Ungleichnamige Brüche`,
+            prompt: `Flick legt ein rotes Band (${f(3, 4)} m) und ein grünes Band (${f(2, 3)} m) aneinander. Wie lang ist das Band insgesamt?`,
+            exprHtml: `${f(3, 4)} ${op(`+`)} ${f(2, 3)} ${op(`=`)} ?`,
+            tip: `Suche den gemeinsamen Hauptnenner von 4 und 3 – das ist 12. Wandle das Ergebnis am Ende in eine gemischte Zahl um!`,
+            options: [
+              { id: `a`, html: `${m(1, 5, 12)}`, correct: true, feedback: `Genau richtig! ${f(9, 12)} + ${f(8, 12)} = ${f(17, 12)} = ${m(1, 5, 12)}.` },
+              { id: `b`, html: `${f(5, 7)}`, correct: false, feedback: `Achtung, Zähler plus Zähler und Nenner plus Nenner geht beim Addieren leider nicht! Erweitere beide Brüche zuerst auf Zwölftel.` },
+              { id: `c`, html: `${m(1, 1, 12)}`, correct: false, feedback: `Der Nenner 12 passt schon, aber prüfe die Zähler noch einmal: ${f(3, 4)} = ${f(9, 12)} und ${f(2, 3)} = ${f(8, 12)}.` },
+              { id: `d`, html: `${f(13, 12)}`, correct: false, feedback: `Fast auf dem richtigen Weg! Erweitere auch den zweiten Bruch mit 4, nicht mit 2: ${f(2, 3)} = ${f(8, 12)}.` }
+            ]
+          },
+          {
+            id: `r2t2`,
+            label: `Rolle 2 · Gemischte Zahlen addieren`,
+            prompt: `Für den großen Gabensack braucht Flick zwei Streifen Goldband. Wie viel Meter sind es zusammen?`,
+            exprHtml: `${m(2, 1, 6)} ${op(`+`)} ${m(1, 3, 4)} ${op(`=`)} ?`,
+            tip: `Zähle zuerst die Ganzen zusammen (2 + 1). Bringe dann ${f(1, 6)} und ${f(3, 4)} auf den Hauptnenner 12!`,
+            options: [
+              { id: `a`, html: `${m(3, 4, 10)}`, correct: false, feedback: `Vergiss nicht, die Brüche gleichnamig zu machen! Bei 6 und 4 ist der Hauptnenner 12, nicht 10.` },
+              { id: `b`, html: `${m(3, 11, 12)}`, correct: true, feedback: `Wunderbar! 2 + 1 = 3 Ganze, und ${f(2, 12)} + ${f(9, 12)} = ${f(11, 12)}.` },
+              { id: `c`, html: `${m(3, 5, 12)}`, correct: false, feedback: `${f(1, 6)} = ${f(2, 12)} stimmt, aber schau bei ${f(3, 4)} noch einmal hin: Du musst Zähler und Nenner mit 3 erweitern!` },
+              { id: `d`, html: `${m(4, 1, 12)}`, correct: false, feedback: `Fast! ${f(2, 12)} + ${f(9, 12)} ergibt ${f(11, 12)} – das bleibt noch knapp unter einem weiteren Ganzen.` }
+            ]
+          },
+          {
+            id: `r2t3`,
+            label: `Rolle 3 · Gemischte Zahlen subtrahieren`,
+            prompt: `Von einer großen Rolle Silberpapier schneidet Flick ein Stück ab. Wie viel Meter bleiben auf der Rolle?`,
+            exprHtml: `${m(4, 1, 5)} ${op(`−`)} ${m(1, 1, 2)} ${op(`=`)} ?`,
+            tip: `Bringe auf Zehntel: ${m(4, 2, 10)} − ${m(1, 5, 10)}. Da 2 Zehntel kleiner als 5 Zehntel sind, leihe dir 1 Ganzes (= 10 Zehntel) von der 4!`,
+            options: [
+              { id: `a`, html: `${m(3, 3, 10)}`, correct: false, feedback: `Vorsicht: Du darfst beim Bruch nicht einfach 5 − 2 rückwärts rechnen! Leihe dir 1 Ganzes von der 4, sodass aus ${m(4, 2, 10)} dann ${m(3, 12, 10)} wird.` },
+              { id: `b`, html: `${m(2, 3, 10)}`, correct: false, feedback: `Du hast die 4 richtig auf 3 verkleinert, aber vergiss nicht, die geliehenen 10 Zehntel oben zu den 2 Zehnteln dazuzuzählen!` },
+              { id: `c`, html: `${m(2, 7, 10)}`, correct: true, feedback: `Spitze gerechnet! ${m(3, 12, 10)} − ${m(1, 5, 10)} = ${m(2, 7, 10)}.` },
+              { id: `d`, html: `${m(3, 7, 10)}`, correct: false, feedback: `Die ${f(7, 10)} stimmen genau! Wenn du dir aber 1 Ganzes geliehen hast, bleiben statt 4 Ganzen nur noch 3 Ganze übrig.` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        shortTitle: `3. Flugroute`,
+        title: `Raum 3: Rentier-Flugroute bei Minusgraden`,
+        topic: `Positive und negative Brüche`,
+        type: `cards`,
+        story: `Draußen glitzert der Polarstern über dem verschneiten Startplatz! Rudolph prüft das eisige Temperatur- und Höhenlogbuch für den Schlitten. Hier fallen die Werte auch unter null. Hilf Rudolph bei allen drei Berechnungen und wähle das richtige Bruchkärtchen!`,
+        artType: `reindeer`,
+        altStyle: false,
+        tasks: [
+          {
+            id: `r3t1`,
+            label: `Messpunkt 1 · Temperaturanstieg`,
+            prompt: `Am Nordpol zeigt das Thermometer minus fünf Sechstel Grad. Durch einen warmen Aufwind steigt die Temperatur um ein Drittel Grad. Wie viel Grad sind es jetzt?`,
+            exprHtml: `${op(`−`)}${f(5, 6)} ${op(`+`)} ${f(1, 3)} ${op(`=`)} ?`,
+            tip: `Erweitere ${f(1, 3)} auf Sechstel (${f(2, 6)}). Du startest bei −${f(5, 6)} und gehst ${f(2, 6)} nach rechts Richtung Null. Kürze am Ende!`,
+            options: [
+              { id: `a`, html: `${op(`−`)}${f(1, 2)}`, correct: true, feedback: `Stark! −${f(5, 6)} + ${f(2, 6)} = −${f(3, 6)} = −${f(1, 2)}.` },
+              { id: `b`, html: `${op(`−`)}${f(7, 6)}`, correct: false, feedback: `Wenn es wärmer wird (+), bewegst du dich auf der Zahlengeraden nach rechts zur Null hin – also wird der Abstand zur Null kleiner!` },
+              { id: `c`, html: `${f(1, 2)}`, correct: false, feedback: `Die Zahl ${f(1, 2)} stimmt, aber schau aufs Vorzeichen: Von −${f(5, 6)} aus reichen +${f(2, 6)} noch nicht bis über die Null!` },
+              { id: `d`, html: `${op(`−`)}${f(4, 3)}`, correct: false, feedback: `Bringe beide Brüche zuerst auf den Hauptnenner 6: ${f(1, 3)} = ${f(2, 6)}.` }
+            ]
+          },
+          {
+            id: `r3t2`,
+            label: `Messpunkt 2 · Unter die Wolkendecke`,
+            prompt: `Der Schlitten schwebt drei Achtel Kilometer über den Wolken und sinkt dann um drei Viertel Kilometer ab. Wo befindet er sich jetzt?`,
+            exprHtml: `${f(3, 8)} ${op(`−`)} ${f(3, 4)} ${op(`=`)} ?`,
+            tip: `Erweitere ${f(3, 4)} auf Achtel (${f(6, 8)}). Wenn du von ${f(3, 8)} ganze ${f(6, 8)} abziehst, landest du unter der Null!`,
+            options: [
+              { id: `a`, html: `${f(3, 8)}`, correct: false, feedback: `Fast! Da du mehr abziehst (${f(6, 8)}), als du am Anfang hast (${f(3, 8)}), rutscht das Ergebnis ins Minus.` },
+              { id: `b`, html: `${op(`−`)}${f(9, 8)}`, correct: false, feedback: `Du startest im Plus bei ${f(3, 8)}. Erst die ersten ${f(3, 8)} bringen dich zur Null, danach geht es noch ${f(3, 8)} ins Minus!` },
+              { id: `c`, html: `${op(`−`)}${f(3, 8)}`, correct: true, feedback: `Perfekt! ${f(3, 8)} − ${f(6, 8)} = −${f(3, 8)}.` },
+              { id: `d`, html: `${op(`−`)}${f(1, 4)}`, correct: false, feedback: `Prüfe den Hauptnenner 8: ${f(3, 4)} sind ${f(6, 8)}. Wie groß ist der Unterschied zwischen 3 und 6 Achteln?` }
+            ]
+          },
+          {
+            id: `r3t3`,
+            label: `Messpunkt 3 · Gegenwind im Frost`,
+            prompt: `Ein eisiger Wind drückt die Temperatur noch weiter nach unten. Berechne den neuen Wert:`,
+            exprHtml: `${op(`−`)}${m(1, 1, 4)} ${op(`−`)} ${f(1, 2)} ${op(`=`)} ?`,
+            tip: `Du startest im Minus und gehst durch „− ${f(1, 2)}“ noch weiter nach links ins Minus! Erweitere ${f(1, 2)} auf Viertel.`,
+            options: [
+              { id: `a`, html: `${op(`−`)}${f(3, 4)}`, correct: false, feedback: `Vorsicht! Bei −${m(1, 1, 4)} − ${f(1, 2)} wird es noch kälter – du gehst weiter nach links ins Minus, nicht näher zur Null!` },
+              { id: `b`, html: `${m(1, 3, 4)}`, correct: false, feedback: `Hier wird subtrahiert, nicht malgenommen! Zwei Schritte nach links auf der Zahlengeraden bleiben negativ.` },
+              { id: `c`, html: `${op(`−`)}${m(1, 2, 6)}`, correct: false, feedback: `Vergiss beim Erweitern nicht den Hauptnenner: Für Viertel und Halbe ist 4 der gemeinsame Nenner (${f(1, 2)} = ${f(2, 4)}).` },
+              { id: `d`, html: `${op(`−`)}${m(1, 3, 4)}`, correct: true, feedback: `Super! −${m(1, 1, 4)} − ${f(2, 4)} = −${m(1, 3, 4)}.` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        shortTitle: `4. Klammerfalle`,
+        title: `Raum 4: Die Wichtel-Klammerfalle`,
+        topic: `Doppelzeichen in Klammern vereinfachen`,
+        type: `cards`,
+        story: `Oh nein! Kobold Knickohr hat vor dem Tor zum Weihnachtsschatz eine magische Klammerfalle gespannt. Überall prallen Vorzeichen und Rechenzeichen aufeinander! Vereinfache zuerst jedes Doppelzeichen und finde das richtige Bruchkärtchen.`,
+        artType: `trap`,
+        altStyle: true,
+        tasks: [
+          {
+            id: `r4t1`,
+            label: `Falle 1 · Minus vor Minus`,
+            prompt: `Löse das Doppelzeichen zuerst auf und rechne dann mit Sechsteln weiter:`,
+            exprHtml: `${f(1, 3)} ${op(`−`)} ${pg(`${op(`−`)}${f(5, 6)}`)} ${op(`=`)} ?`,
+            tip: `Zwei gleiche Zeichen direkt hintereinander werden zu Plus: − (− ${f(5, 6)}) = + ${f(5, 6)}. Wandle das Ergebnis in eine gemischte Zahl um!`,
+            options: [
+              { id: `a`, html: `${op(`−`)}${f(1, 2)}`, correct: false, feedback: `Schau auf die beiden Minuszeichen: − (− ${f(5, 6)}) hebt sich auf und wird zu + ${f(5, 6)}!` },
+              { id: `b`, html: `${m(1, 1, 6)}`, correct: true, feedback: `Klasse! ${f(2, 6)} + ${f(5, 6)} = ${f(7, 6)} = ${m(1, 1, 6)}.` },
+              { id: `c`, html: `${op(`−`)}${m(1, 1, 6)}`, correct: false, feedback: `Die Zahl ${m(1, 1, 6)} stimmt, aber weil − (−) zu + wird, ist das Ergebnis positiv!` },
+              { id: `d`, html: `${f(6, 9)}`, correct: false, feedback: `Denke an den Hauptnenner 6: Erweitere ${f(1, 3)} zu ${f(2, 6)} und addiere dann nur die Zähler.` }
+            ]
+          },
+          {
+            id: `r4t2`,
+            label: `Falle 2 · Plus vor Minus`,
+            prompt: `Hier treffen Plus und Minus aufeinander. Was kommt insgesamt heraus?`,
+            exprHtml: `${op(`−`)}${f(1, 2)} ${op(`+`)} ${pg(`${op(`−`)}${f(2, 5)}`)} ${op(`=`)} ?`,
+            tip: `Ungleiche Zeichen ergeben Minus: + (− ${f(2, 5)}) = − ${f(2, 5)}. Bringe danach beide Brüche auf Zehntel!`,
+            options: [
+              { id: `a`, html: `${op(`−`)}${f(1, 10)}`, correct: false, feedback: `Achtung beim Doppelzeichen: + (− ${f(2, 5)}) wird zu − ${f(2, 5)}, nicht zu + ${f(2, 5)}!` },
+              { id: `b`, html: `${f(9, 10)}`, correct: false, feedback: `Fast! Du startest aber bei −${f(5, 10)} und gehst −${f(4, 10)} weiter nach links – das Ergebnis hat ein Minus.` },
+              { id: `c`, html: `${op(`−`)}${f(9, 10)}`, correct: true, feedback: `Treffer! −${f(5, 10)} − ${f(4, 10)} = −${f(9, 10)}.` },
+              { id: `d`, html: `${op(`−`)}${f(3, 7)}`, correct: false, feedback: `Suche zuerst den Hauptnenner von 2 und 5: Das ist 10 (${f(1, 2)} = ${f(5, 10)} und ${f(2, 5)} = ${f(4, 10)}).` }
+            ]
+          },
+          {
+            id: `r4t3`,
+            label: `Falle 3 · Minus vor Plus`,
+            prompt: `Auch die letzte Klammerfalle lässt sich mit der Doppelzeichen-Regel knacken:`,
+            exprHtml: `${op(`−`)}${f(2, 3)} ${op(`−`)} ${pg(`${op(`+`)}${f(1, 4)}`)} ${op(`=`)} ?`,
+            tip: `Ungleiche Zeichen werden zu Minus: − (+ ${f(1, 4)}) = − ${f(1, 4)}. Der Hauptnenner von 3 und 4 ist 12!`,
+            options: [
+              { id: `a`, html: `${op(`−`)}${f(5, 12)}`, correct: false, feedback: `Prüfe das Doppelzeichen: − (+ ${f(1, 4)}) bedeutet − ${f(1, 4)}! Du gehst von −${f(8, 12)} also noch ${f(3, 12)} weiter nach links.` },
+              { id: `b`, html: `${f(11, 12)}`, correct: false, feedback: `Der Bruch ${f(11, 12)} ist genau richtig – vergiss nur das Minuszeichen davor nicht!` },
+              { id: `c`, html: `${op(`−`)}${f(3, 7)}`, correct: false, feedback: `Erweitere erst auf Zwölftel: ${f(2, 3)} = ${f(8, 12)} und ${f(1, 4)} = ${f(3, 12)}.` },
+              { id: `d`, html: `${op(`−`)}${f(11, 12)}`, correct: true, feedback: `Geschafft! −${f(8, 12)} − ${f(3, 12)} = −${f(11, 12)}. Die Falle ist entschärft!` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 5,
+        shortTitle: `5. Tresor`,
+        title: `Raum 5: Der Tresor des Weihnachtsmanns`,
+        topic: `Minusklammerregel · Finale`,
+        type: `code`,
+        code: `284`,
+        story: `Da steht er: der große goldene Tresor des Weihnachtsmanns! Darin liegt der Zündschlüssel für den Schlitten. Um das finale Schloss zu öffnen, braucht ihr die Minusklammerregel: Steht ein Minus vor einer Klammer, drehen sich beim Auflösen alle Rechenzeichen in der Klammer um!`,
+        artType: `vault`,
+        altStyle: false,
+        tasks: [
+          {
+            id: `r5t1`,
+            label: `Tresor-Riegel 1 · 1. Codeziffer`,
+            prompt: `Löse die Minusklammer geschickt auf – dann lassen sich die Neuntel sofort miteinander verrechnen:`,
+            exprHtml: `${f(7, 9)} ${op(`−`)} ${pg(`${f(4, 9)} ${op(`−`)} ${f(1, 3)}`)} ${op(`=`)} ?`,
+            targetNote: `1. Ziffer = Zähler des gekürzten Bruchs`,
+            tip: `Minus vor der Klammer dreht das „−“ in der Klammer zu „+“: ${f(7, 9)} − ${f(4, 9)} + ${f(1, 3)}. Rechne ${f(7, 9)} − ${f(4, 9)} = ${f(3, 9)} = ${f(1, 3)} und addiere dann + ${f(1, 3)}!`
+          },
+          {
+            id: `r5t2`,
+            label: `Tresor-Riegel 2 · 2. Codeziffer`,
+            prompt: `Auch hier hilft dir die Minusklammerregel zu einem ganz schnellen Zwischenergebnis:`,
+            exprHtml: `${m(1, 1, 3)} ${op(`−`)} ${pg(`${f(1, 3)} ${op(`+`)} ${f(1, 9)}`)} ${op(`=`)} ?`,
+            targetNote: `2. Ziffer = Zähler des gekürzten Bruchs`,
+            tip: `Beim Auflösen der Klammer wird das „+“ zu „−“: ${m(1, 1, 3)} − ${f(1, 3)} − ${f(1, 9)}. Zuerst fällt ${f(1, 3)} einfach weg (1 − ${f(1, 9)} = ?).`
+          },
+          {
+            id: `r5t3`,
+            label: `Tresor-Riegel 3 · 3. Codeziffer`,
+            prompt: `Noch ein letzter Ausdruck! Löse die Klammer auf, rechne auf Zehnteln zusammen und kürze vollständig:`,
+            exprHtml: `${f(9, 10)} ${op(`−`)} ${pg(`${f(1, 5)} ${op(`−`)} ${f(1, 10)}`)} ${op(`=`)} ?`,
+            targetNote: `3. Ziffer = Zähler des gekürzten Bruchs`,
+            tip: `Minusklammer auflösen: ${f(9, 10)} − ${f(1, 5)} + ${f(1, 10)}. Mit ${f(1, 5)} = ${f(2, 10)} erhältst du ${f(8, 10)} – vergiss am Ende nicht zu kürzen!`
+          }
+        ]
+      }
+    ];
+
+    /* =========================
+       ZUSTAND & PERSISTENZ
+       ========================= */
+    const DEFAULT_STATE = {
+      currentRoom: 1,
+      unlockedRoom: 1,
+      completed: false,
+      solvedRooms: [],
+      solvedTasks: {},
+      wrongOptions: {},
+      taskFeedback: {},
+      hintsOpened: {},
+      codeDigits: {
+        1: [`0`, `0`, `0`],
+        5: [`0`, `0`, `0`]
+      },
+      lockFeedback: {
+        1: ``,
+        5: ``
+      },
+      wrongAttempts: 0,
+      elapsedSeconds: 0,
+      cheatSheetOpen: false
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let timerInterval = null;
+    let winterAnimId = null;
+
+    function cloneDefaultState() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* ignore transient save issues */
+        }
+      }
+    }
+
+    async function loadState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(cloneDefaultState(), saved);
+            if (!appState.codeDigits) appState.codeDigits = { 1: [`0`, `0`, `0`], 5: [`0`, `0`, `0`] };
+            if (!appState.codeDigits[1]) appState.codeDigits[1] = [`0`, `0`, `0`];
+            if (!appState.codeDigits[5]) appState.codeDigits[5] = [`0`, `0`, `0`];
+            if (!appState.lockFeedback) appState.lockFeedback = { 1: ``, 5: `` };
+          }
+        } catch (err) {
+          appState = cloneDefaultState();
+        }
+      }
+    }
+
+    /* =========================
+       TIMER (20 MINUTEN WERKSTATT-UHR)
+       ========================= */
+    function formatTimer(seconds) {
+      const total = 20 * 60;
+      const remaining = Math.max(0, total - seconds);
+      const mins = Math.floor(remaining / 60);
+      const secs = remaining % 60;
+      const mm = String(mins).padStart(2, `0`);
+      const ss = String(secs).padStart(2, `0`);
+      return `${mm}:${ss}`;
+    }
+
+    function formatElapsed(seconds) {
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      if (mins === 0) return `${secs} Sek.`;
+      return `${mins} Min. ${String(secs).padStart(2, `0`)} Sek.`;
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById(`timer-display`);
+      if (!el) return;
+      if (appState.elapsedSeconds >= 20 * 60) {
+        el.textContent = `Überzeit`;
+      } else {
+        el.textContent = formatTimer(appState.elapsedSeconds);
+      }
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(function () {
+        if (appState.completed) return;
+        appState.elapsedSeconds += 1;
+        updateTimerDisplay();
+        if (appState.elapsedSeconds % 10 === 0) {
+          saveState();
+        }
+      }, 1000);
+    }
+
+    /* =========================
+       CUSTOM FLAT SPOT-INK SVGs (MODERNE)
+       ========================= */
+    function getRoomArtSvg(artType) {
+      if (artType === `cookie`) {
+        return `<svg viewBox="0 0 100 100" width="90" height="90" aria-hidden="true">
+          <circle cx="50" cy="50" r="36" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/>
+          <circle cx="38" cy="38" r="4" fill="var(--secondary)"/>
+          <circle cx="62" cy="40" r="4.5" fill="var(--secondary)"/>
+          <circle cx="46" cy="60" r="4" fill="var(--secondary)"/>
+          <circle cx="64" cy="62" r="3.5" fill="var(--secondary)"/>
+          <path d="M30 50 Q50 28 70 50" fill="none" stroke="var(--surface-container-low)" stroke-width="3" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (artType === `gift`) {
+        return `<svg viewBox="0 0 100 100" width="90" height="90" aria-hidden="true">
+          <rect x="18" y="34" width="64" height="50" rx="8" fill="var(--primary)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="14" y="24" width="72" height="14" rx="6" fill="var(--secondary)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="44" y="24" width="12" height="60" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5"/>
+          <path d="M50 24 C36 10, 26 20, 42 24 Z" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5"/>
+          <path d="M50 24 C64 10, 74 20, 58 24 Z" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5"/>
+        </svg>`;
+      }
+      if (artType === `reindeer`) {
+        return `<svg viewBox="0 0 100 100" width="90" height="90" aria-hidden="true">
+          <path d="M34 32 L26 14 M26 22 L18 18 M66 32 L74 14 M74 22 L82 18" stroke="var(--outline)" stroke-width="3.5" stroke-linecap="round"/>
+          <ellipse cx="50" cy="56" rx="22" ry="26" fill="var(--data-4)" stroke="var(--outline)" stroke-width="3"/>
+          <circle cx="42" cy="48" r="3" fill="var(--surface-container-low)"/>
+          <circle cx="58" cy="48" r="3" fill="var(--surface-container-low)"/>
+          <circle cx="50" cy="64" r="8" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2.5"/>
+        </svg>`;
+      }
+      if (artType === `trap`) {
+        return `<svg viewBox="0 0 100 100" width="90" height="90" aria-hidden="true">
+          <path d="M30 22 C16 34, 16 66, 30 78" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/>
+          <path d="M70 22 C84 34, 84 66, 70 78" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="50" cy="50" r="14" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/>
+          <path d="M44 50 H56 M50 44 V56" stroke="var(--outline)" stroke-width="3" stroke-linecap="round"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 100 100" width="90" height="90" aria-hidden="true">
+        <rect x="16" y="18" width="68" height="64" rx="12" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/>
+        <rect x="24" y="26" width="52" height="48" rx="8" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+        <circle cx="50" cy="50" r="14" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.5"/>
+        <circle cx="50" cy="50" r="5" fill="var(--surface-container-low)"/>
+        <path d="M50 36 V42 M50 58 V64 M36 50 H42 M58 50 H64" stroke="var(--surface-container-low)" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    /* =========================
+       RENDERING
+       ========================= */
+    function renderAll() {
+      updateTimerDisplay();
+      renderProgressChip();
+      renderNav();
+      renderStage();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderProgressChip() {
+      const chip = document.getElementById(`progress-chip`);
+      if (!chip) return;
+      const count = appState.solvedRooms.length;
+      chip.textContent = `${count} von 5 Räumen frei`;
+    }
+
+    function renderNav() {
+      const nav = document.getElementById(`room-nav`);
+      if (!nav) return;
+      let html = ``;
+      for (let i = 0; i < ROOMS.length; i++) {
+        const room = ROOMS[i];
+        const isSolved = appState.solvedRooms.includes(room.id);
+        const isUnlocked = room.id <= appState.unlockedRoom || isSolved;
+        const isActive = !appState.completed && appState.currentRoom === room.id;
+        const classes = [
+          `room-pill`,
+          isActive ? `is-active` : ``,
+          isSolved ? `is-solved` : ``
+        ].filter(Boolean).join(` `);
+        const iconName = isSolved ? `check-circle-2` : (isUnlocked ? `unlock` : `lock`);
+        html += `<button type="button" class="${classes}" ${isUnlocked ? `` : `disabled`} onclick="selectRoom(${room.id})">
+          <i data-lucide="${iconName}" width="15" height="15" aria-hidden="true"></i>
+          <span>${room.shortTitle}</span>
+        </button>`;
+      }
+      if (appState.solvedRooms.includes(5)) {
+        const finaleActive = appState.completed ? `is-active` : ``;
+        html += `<button type="button" class="room-pill is-solved ${finaleActive}" onclick="openFinale()">
+          <i data-lucide="sparkles" width="15" height="15" aria-hidden="true"></i>
+          <span>Belohnung</span>
+        </button>`;
+      }
+      nav.innerHTML = html;
+    }
+
+    function renderStage() {
+      const stage = document.getElementById(`room-stage`);
+      if (!stage) return;
+
+      if (appState.completed) {
+        stopWinterAnimation();
+        stage.innerHTML = renderFinaleHtml();
+        startWinterAnimation();
+        return;
+      }
+      stopWinterAnimation();
+
+      const room = ROOMS.find(function (r) { return r.id === appState.currentRoom; }) || ROOMS[0];
+      const isRoomSolved = appState.solvedRooms.includes(room.id);
+
+      let html = `<section class="story-leaf ${room.altStyle ? `alt-sage` : ``}" aria-labelledby="room-heading">
+        <div>
+          <div class="story-kicker">
+            <span>Raum ${room.id} von 5 · ${room.topic}</span>
+          </div>
+          <h2 class="story-title" id="room-heading">${room.title}</h2>
+          <p class="story-text">${room.story}</p>
+        </div>
+        <div class="story-art">${getRoomArtSvg(room.artType)}</div>
+      </section>`;
+
+      html += `<div class="tasks-stack" style="margin-top: var(--space-lg);">`;
+
+      for (let t = 0; t < room.tasks.length; t++) {
+        const task = room.tasks[t];
+        const isTaskSolved = Boolean(appState.solvedTasks[task.id]);
+        const isTipOpen = Boolean(appState.hintsOpened[task.id]);
+
+        html += `<article class="task-card ${isTaskSolved ? `is-solved` : ``}" id="card-${task.id}">
+          <div class="task-header">
+            <span class="task-badge">${task.label}</span>
+            <div style="display:flex; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+              ${isTaskSolved ? `<span class="task-status-tag"><i data-lucide="check" width="14" height="14" aria-hidden="true"></i><span>Gelöst</span></span>` : ``}
+              <button type="button" class="btn btn-ghost btn-sm" aria-expanded="${isTipOpen}" onclick="toggleHint('${task.id}')">
+                <i data-lucide="lightbulb" width="15" height="15" aria-hidden="true"></i>
+                <span>${isTipOpen ? `Wichtel-Tipp verbergen` : `Wichtel-Tipp`}</span>
+              </button>
+            </div>
+          </div>
+          <p class="task-prompt">${task.prompt}</p>
+          <div class="math-stage">
+            <div class="math-expr">${task.exprHtml}</div>
+            ${task.targetNote ? `<span class="math-target-note">${task.targetNote}</span>` : ``}
+          </div>
+          <div class="tip-panel ${isTipOpen ? `is-open` : ``}" id="tip-${task.id}">
+            <i data-lucide="sparkles" width="18" height="18" aria-hidden="true" style="flex-shrink:0; margin-top:2px;"></i>
+            <div><strong>Wichtel-Tipp:</strong> ${task.tip}</div>
+          </div>`;
+
+        if (room.type === `cards`) {
+          const wrongList = appState.wrongOptions[task.id] || [];
+          const fb = appState.taskFeedback[task.id] || null;
+
+          html += `<div class="cards-wrapper"><div class="fraction-cards">`;
+          for (let o = 0; o < task.options.length; o++) {
+            const opt = task.options[o];
+            const isWrong = wrongList.includes(opt.id);
+            const isCorrectBtn = isTaskSolved && opt.correct;
+            const btnClass = [
+              `frac-card-btn`,
+              isWrong ? `is-wrong` : ``,
+              isCorrectBtn ? `is-correct` : ``
+            ].filter(Boolean).join(` `);
+            html += `<button type="button" class="${btnClass}" ${isTaskSolved ? `disabled` : ``} onclick="chooseCard(${room.id}, '${task.id}', '${opt.id}')">
+              ${opt.html}
+            </button>`;
+          }
+          html += `</div></div>`;
+
+          if (fb) {
+            html += `<div class="feedback-box is-visible ${fb.ok ? `is-success` : `is-error`}" role="status">
+              <i data-lucide="${fb.ok ? `check-circle-2` : `alert-circle`}" width="18" height="18" aria-hidden="true" style="flex-shrink:0; margin-top:2px;"></i>
+              <div>${fb.text}</div>
+            </div>`;
+          }
+        }
+
+        html += `</article>`;
+      }
+
+      if (room.type === `code`) {
+        const digits = appState.codeDigits[room.id] || [`0`, `0`, `0`];
+        const lockFb = appState.lockFeedback[room.id] || ``;
+        const lockTitle = room.id === 1 ? `Backofen-Zahlenschloss` : `Goldenes Tresor-Schloss`;
+        const btnText = room.id === 1 ? `Backofen-Schloss knacken` : `Tresor öffnen`;
+
+        html += `<section class="lock-panel ${isRoomSolved ? `is-unlocked` : ``}" aria-labelledby="lock-heading-${room.id}">
+          <h3 class="lock-title" id="lock-heading-${room.id}">${lockTitle}</h3>
+          <p class="task-prompt">Stellt hier die drei berechneten Ziffern ein und klickt auf „${btnText}“.</p>
+          <div class="code-dials">`;
+
+        for (let dIdx = 0; dIdx < 3; dIdx++) {
+          const inputId = `digit-${room.id}-${dIdx}`;
+          html += `<div class="digit-group">
+            <label class="digit-label" for="${inputId}">Ziffer ${dIdx + 1}</label>
+            <div class="digit-stepper">
+              <button type="button" class="step-btn" aria-label="Ziffer ${dIdx + 1} verringern" ${isRoomSolved ? `disabled` : ``} onclick="stepDigit(${room.id}, ${dIdx}, -1)">−</button>
+              <input id="${inputId}" class="digit-input" type="text" inputmode="numeric" maxlength="1" value="${digits[dIdx]}" ${isRoomSolved ? `disabled` : ``} oninput="onDigitInput(${room.id}, ${dIdx}, this.value)">
+              <button type="button" class="step-btn" aria-label="Ziffer ${dIdx + 1} erhöhen" ${isRoomSolved ? `disabled` : ``} onclick="stepDigit(${room.id}, ${dIdx}, 1)">+</button>
+            </div>
+          </div>`;
+        }
+
+        html += `<button type="button" class="btn btn-primary" ${isRoomSolved ? `disabled` : ``} onclick="checkLockCode(${room.id})">
+            <i data-lucide="${isRoomSolved ? `unlock` : `key-round`}" width="18" height="18" aria-hidden="true"></i>
+            <span>${isRoomSolved ? `Schloss entriegelt!` : btnText}</span>
+          </button>
+        </div>`;
+
+        if (lockFb) {
+          html += `<div class="feedback-box is-visible ${isRoomSolved ? `is-success` : `is-error`}" role="status">
+            <i data-lucide="${isRoomSolved ? `check-circle-2` : `alert-circle`}" width="18" height="18" aria-hidden="true" style="flex-shrink:0; margin-top:2px;"></i>
+            <div>${lockFb}</div>
+          </div>`;
+        }
+        html += `</section>`;
+      }
+
+      html += `</div>`;
+
+      /* Room Navigation Footer */
+      const solvedInCardRoom = room.type === `cards`
+        ? room.tasks.filter(function (t) { return Boolean(appState.solvedTasks[t.id]); }).length
+        : (isRoomSolved ? 3 : 0);
+
+      html += `<div class="room-footer" style="margin-top: var(--space-lg);">
+        <span style="color: var(--on-surface-variant); font-size: 0.9rem;">
+          ${room.type === `cards` ? `${solvedInCardRoom} von 3 Aufgaben in diesem Raum gelöst` : (isRoomSolved ? `Zahlencode ${room.code} erfolgreich geknackt!` : `Gib den 3-stelligen Zahlencode ein, um weiterzukommen.`)}
+        </span>
+        <div style="display:flex; gap: var(--space-sm); flex-wrap:wrap;">
+          ${room.id > 1 ? `<button type="button" class="btn btn-tertiary" onclick="selectRoom(${room.id - 1})">Zurück zu Raum ${room.id - 1}</button>` : ``}
+          ${isRoomSolved && room.id < 5 ? `<button type="button" class="btn btn-secondary" onclick="selectRoom(${room.id + 1})"><span>Weiter zu Raum ${room.id + 1}</span><i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i></button>` : ``}
+          ${isRoomSolved && room.id === 5 ? `<button type="button" class="btn btn-secondary" onclick="openFinale()"><span>Zur großen Belohnung</span><i data-lucide="sparkles" width="18" height="18" aria-hidden="true"></i></button>` : ``}
+        </div>
+      </div>`;
+
+      stage.innerHTML = html;
+    }
+
+    function renderFinaleHtml() {
+      const hintCount = Object.keys(appState.hintsOpened).filter(function (k) { return appState.hintsOpened[k]; }).length;
+      return `<section class="finale-panel" aria-labelledby="finale-title">
+        <div class="finale-stage">
+          <canvas id="winter-canvas" aria-label="Animierte Weihnachtsschlitten-Szene über verschneiten Tannen"></canvas>
+        </div>
+        <div class="finale-banner">
+          <div class="kicker-row">
+            <span class="stamp">Mission erfüllt · Alle 5 Schlösser offen</span>
+          </div>
+          <h2 id="finale-title">Großartig gemacht, Klasse 6b! Der Weihnachtsschlitten fliegt wieder!</h2>
+          <p class="story-text">
+            Ein riesiges, herzliches Lob an euch alle! Mit klugen Köpfen, Teamgeist und sicherem Bruchrechnen habt ihr jede einzelne Tür der Wichtelwerkstatt geknackt – vom Kürzen und Erweitern über negative Temperaturen und Doppelzeichen bis hin zur schwierigen Minusklammerregel. Der Weihnachtsmann, Rudolph und alle Wichtel wünschen euch frohe Weihnachten und erholsame Ferien!
+          </p>
+          <div class="header-actions">
+            <button type="button" class="btn btn-primary" onclick="selectRoom(1)">Räume noch einmal anschauen</button>
+            <button type="button" class="btn btn-tertiary" onclick="handleReset(this)">Escape Room neu starten</button>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="leaf-stat">
+            <div class="stat-label">Werkstatt-Fortschritt</div>
+            <div class="stat-value">5 / 5</div>
+            <div class="stat-note">Alle Räume vollständig gelöst</div>
+          </div>
+          <div class="leaf-stat">
+            <div class="stat-label">Benötigte Zeit</div>
+            <div class="stat-value">${formatElapsed(appState.elapsedSeconds)}</div>
+            <div class="stat-note">Starkes Tempo für die letzte Stunde!</div>
+          </div>
+          <div class="leaf-stat">
+            <div class="stat-label">Genutzte Wichtel-Tipps</div>
+            <div class="stat-value">${hintCount}</div>
+            <div class="stat-note">Clever Hilfe geholt, wenn es kniffelig war</div>
+          </div>
+          <div class="leaf-stat">
+            <div class="stat-label">Umwege (Fehlversuche)</div>
+            <div class="stat-value">${appState.wrongAttempts}</div>
+            <div class="stat-note">Aus jedem Fehler lernt man dazu!</div>
+          </div>
+        </div>
+      </section>`;
+    }
+
+    /* =========================
+       INTERAKTIONEN (HOISTED)
+       ========================= */
+    function toggleCheatSheet() {
+      const el = document.getElementById(`cheat-sheet`);
+      if (!el) return;
+      appState.cheatSheetOpen = !appState.cheatSheetOpen;
+      el.classList.toggle(`is-open`, appState.cheatSheetOpen);
+      saveState();
+    }
+
+    function selectRoom(roomId) {
+      if (roomId > appState.unlockedRoom && !appState.solvedRooms.includes(roomId)) return;
+      appState.completed = false;
+      appState.currentRoom = roomId;
+      renderAll();
+      saveState();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function openFinale() {
+      if (!appState.solvedRooms.includes(5)) return;
+      appState.completed = true;
+      renderAll();
+      saveState();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function toggleHint(taskId) {
+      appState.hintsOpened[taskId] = !appState.hintsOpened[taskId];
+      const tipEl = document.getElementById(`tip-${taskId}`);
+      if (tipEl) {
+        tipEl.classList.toggle(`is-open`, appState.hintsOpened[taskId]);
+      }
+      renderStage();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      saveState();
+    }
+
+    function chooseCard(roomId, taskId, optId) {
+      if (appState.solvedTasks[taskId]) return;
+      const room = ROOMS.find(function (r) { return r.id === roomId; });
+      if (!room) return;
+      const task = room.tasks.find(function (t) { return t.id === taskId; });
+      if (!task) return;
+      const opt = task.options.find(function (o) { return o.id === optId; });
+      if (!opt) return;
+
+      if (opt.correct) {
+        appState.solvedTasks[taskId] = true;
+        appState.taskFeedback[taskId] = { ok: true, text: opt.feedback };
+        const allDone = room.tasks.every(function (t) { return Boolean(appState.solvedTasks[t.id]); });
+        if (allDone) {
+          if (!appState.solvedRooms.includes(roomId)) {
+            appState.solvedRooms.push(roomId);
+          }
+          if (room.id < 5 && appState.unlockedRoom < room.id + 1) {
+            appState.unlockedRoom = room.id + 1;
+          }
+        }
+      } else {
+        if (!appState.wrongOptions[taskId]) appState.wrongOptions[taskId] = [];
+        if (!appState.wrongOptions[taskId].includes(optId)) {
+          appState.wrongOptions[taskId].push(optId);
+        }
+        appState.wrongAttempts += 1;
+        appState.taskFeedback[taskId] = { ok: false, text: opt.feedback };
+      }
+      renderAll();
+      saveState();
+    }
+
+    function stepDigit(roomId, index, delta) {
+      if (appState.solvedRooms.includes(roomId)) return;
+      const digits = appState.codeDigits[roomId] || [`0`, `0`, `0`];
+      const curr = parseInt(digits[index], 10) || 0;
+      const next = (curr + delta + 10) % 10;
+      digits[index] = String(next);
+      appState.codeDigits[roomId] = digits;
+      const inputEl = document.getElementById(`digit-${roomId}-${index}`);
+      if (inputEl) inputEl.value = digits[index];
+      saveState();
+    }
+
+    function onDigitInput(roomId, index, rawVal) {
+      if (appState.solvedRooms.includes(roomId)) return;
+      const cleaned = String(rawVal || ``).replace(/[^0-9]/g, ``).slice(-1) || `0`;
+      const digits = appState.codeDigits[roomId] || [`0`, `0`, `0`];
+      digits[index] = cleaned;
+      appState.codeDigits[roomId] = digits;
+      const inputEl = document.getElementById(`digit-${roomId}-${index}`);
+      if (inputEl) inputEl.value = cleaned;
+      saveState();
+    }
+
+    function checkLockCode(roomId) {
+      const room = ROOMS.find(function (r) { return r.id === roomId; });
+      if (!room) return;
+      const digits = appState.codeDigits[roomId] || [`0`, `0`, `0`];
+      const entered = digits.join(``);
+
+      if (entered === room.code) {
+        if (!appState.solvedRooms.includes(roomId)) {
+          appState.solvedRooms.push(roomId);
+        }
+        room.tasks.forEach(function (t) { appState.solvedTasks[t.id] = true; });
+        if (roomId === 1) {
+          appState.unlockedRoom = Math.max(appState.unlockedRoom, 2);
+          appState.lockFeedback[1] = `Klick! Der Code 527 stimmt exakt – die Backstube öffnet sich für euch!`;
+        } else {
+          appState.lockFeedback[5] = `Treffer! Mit 284 springt der Tresor auf – ihr habt den Zündschlüssel gefunden!`;
+        }
+        renderAll();
+        saveState();
+        return;
+      }
+
+      appState.wrongAttempts += 1;
+      const target = room.code.split(``);
+      let matches = 0;
+      for (let i = 0; i < 3; i++) {
+        if (digits[i] === target[i]) matches += 1;
+      }
+
+      let hintText = `Noch nicht ganz: ${matches} von 3 Ziffern stimmen schon. `;
+      if (roomId === 1) {
+        if (digits[1] === `6` && digits[1] !== target[1]) {
+          hintText += `Bei Zutat B hast du 6 von Zwölfteln bekommen – denk daran, ${f(6, 12)} vollständig zu kürzen!`;
+        } else if (digits[0] !== target[0]) {
+          hintText += `Schau noch einmal bei Zutat A: ${f(1, 4)} = ${f(2, 8)}. Wie groß ist der Zähler nach dem Addieren?`;
+        } else if (digits[1] !== target[1]) {
+          hintText += `Prüfe Zutat B: Kürze ${f(6, 12)} vollständig und nimm dann den Nenner.`;
+        } else {
+          hintText += `Schau noch einmal auf Zutat C: Nach dem Erweitern auf 18tel erhältst du ${f(14, 18)} – kürze durch 2!`;
+        }
+      } else {
+        if (digits[2] === `8` && digits[2] !== target[2]) {
+          hintText += `Bei Riegel 3 kommt zuerst ${f(8, 10)} heraus – vergiss am Ende nicht, durch 2 zu kürzen!`;
+        } else if (digits[0] !== target[0]) {
+          hintText += `Prüfe Riegel 1: Durch die Minusklammer dreht sich das Minus um zu ${f(7, 9)} − ${f(4, 9)} + ${f(1, 3)}.`;
+        } else if (digits[1] !== target[1]) {
+          hintText += `Prüfe Riegel 2: ${m(1, 1, 3)} − ${f(1, 3)} − ${f(1, 9)} ergibt 1 − ${f(1, 9)}. Wie viele Neuntel sind das?`;
+        } else {
+          hintText += `Prüfe Riegel 3: Aus −(${f(1, 5)} − ${f(1, 10)}) wird −${f(1, 5)} + ${f(1, 10)}!`;
+        }
+      }
+
+      appState.lockFeedback[roomId] = hintText;
+      renderAll();
+      saveState();
+    }
+
+    function handleReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Nochmal klicken zum Zurücksetzen`;
+        else btn.textContent = `Nochmal klicken zum Zurücksetzen`;
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = `Neu starten`;
+            else btn.textContent = `Escape Room neu starten`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      appState = cloneDefaultState();
+      const cheat = document.getElementById(`cheat-sheet`);
+      if (cheat) cheat.classList.remove(`is-open`);
+      renderAll();
+      saveState();
+    }
+
+    /* =========================
+       WEIHNACHTS-ANIMATION (CANVAS)
+       ========================= */
+    function stopWinterAnimation() {
+      if (winterAnimId) {
+        cancelAnimationFrame(winterAnimId);
+        winterAnimId = null;
+      }
+    }
+
+    function startWinterAnimation() {
+      const canvas = document.getElementById(`winter-canvas`);
+      if (!canvas) return;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const colBg = styles.getPropertyValue(`--on-primary-container`).trim() || `#17504d`;
+      const colSnow = styles.getPropertyValue(`--surface-container-low`).trim() || `#fbf6ea`;
+      const colGold = styles.getPropertyValue(`--tertiary`).trim() || `#e0a526`;
+      const colRed = styles.getPropertyValue(`--secondary`).trim() || `#ad431b`;
+      const colPine = styles.getPropertyValue(`--primary`).trim() || `#1f6f6b`;
+      const colBrown = styles.getPropertyValue(`--data-4`).trim() || `#6b4a2e`;
+
+      const width = canvas.offsetWidth || 800;
+      const height = canvas.offsetHeight || 260;
+      canvas.width = width;
+      canvas.height = height;
+
+      const reduced = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+
+      const flakes = [];
+      for (let i = 0; i < 55; i++) {
+        flakes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1.5 + Math.random() * 2.5,
+          v: 0.4 + Math.random() * 0.9,
+          drift: (Math.random() - 0.5) * 0.4
+        });
+      }
+
+      const stars = [];
+      for (let s = 0; s < 18; s++) {
+        stars.push({
+          x: (s + 0.5) * (width / 18),
+          y: 22 + ((s * 37) % 85),
+          r: 1.5 + (s % 3),
+          phase: s * 0.7
+        });
+      }
+
+      let sleighX = width * 0.35;
+      let tick = 0;
+
+      function drawScene() {
+        ctx.fillStyle = colBg;
+        ctx.fillRect(0, 0, width, height);
+
+        /* Moon */
+        ctx.fillStyle = colGold;
+        ctx.beginPath();
+        ctx.arc(width - 80, 56, 24, 0, Math.PI * 2);
+        ctx.fill();
+
+        /* Stars */
+        for (let s = 0; s < stars.length; s++) {
+          const st = stars[s];
+          const pulse = reduced ? 1 : (0.55 + 0.45 * Math.sin(tick * 0.04 + st.phase));
+          ctx.globalAlpha = pulse;
+          ctx.fillStyle = colGold;
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        /* Snowy hill & Pine silhouettes */
+        ctx.fillStyle = colSnow;
+        ctx.beginPath();
+        ctx.moveTo(0, height);
+        ctx.lineTo(0, height - 42);
+        ctx.quadraticCurveTo(width * 0.3, height - 74, width * 0.65, height - 44);
+        ctx.quadraticCurveTo(width * 0.85, height - 26, width, height - 52);
+        ctx.lineTo(width, height);
+        ctx.closePath();
+        ctx.fill();
+
+        for (let p = 0; p < 9; p++) {
+          const tx = 45 + p * (width / 9);
+          const ty = height - 46;
+          ctx.fillStyle = colPine;
+          ctx.beginPath();
+          ctx.moveTo(tx, ty - 48);
+          ctx.lineTo(tx - 18, ty);
+          ctx.lineTo(tx + 18, ty);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        /* Flying Sleigh & Rudolph */
+        const sy = 104 + (reduced ? 0 : Math.sin(tick * 0.04) * 8);
+        const sx = sleighX;
+
+        /* Reindeer */
+        ctx.strokeStyle = colGold;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(sx + 20, sy + 4);
+        ctx.lineTo(sx + 68, sy - 4);
+        ctx.stroke();
+
+        ctx.fillStyle = colBrown;
+        ctx.beginPath();
+        ctx.ellipse(sx + 74, sy - 4, 14, 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(sx + 88, sy - 11, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        /* Rudolph's glowing red nose */
+        ctx.fillStyle = colRed;
+        ctx.beginPath();
+        ctx.arc(sx + 95, sy - 10, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        /* Sleigh body */
+        ctx.fillStyle = colRed;
+        ctx.beginPath();
+        ctx.roundRect(sx - 38, sy - 8, 56, 22, 8);
+        ctx.fill();
+
+        /* Santa */
+        ctx.fillStyle = colSnow;
+        ctx.beginPath();
+        ctx.arc(sx - 10, sy - 14, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = colRed;
+        ctx.beginPath();
+        ctx.moveTo(sx - 17, sy - 17);
+        ctx.lineTo(sx - 3, sy - 17);
+        ctx.lineTo(sx - 10, sy - 27);
+        ctx.closePath();
+        ctx.fill();
+
+        /* Runners */
+        ctx.strokeStyle = colGold;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(sx - 44, sy + 18);
+        ctx.lineTo(sx + 24, sy + 18);
+        ctx.quadraticCurveTo(sx + 32, sy + 16, sx + 28, sy + 8);
+        ctx.stroke();
+
+        /* Snowflakes */
+        ctx.fillStyle = colSnow;
+        for (let i = 0; i < flakes.length; i++) {
+          const fl = flakes[i];
+          ctx.beginPath();
+          ctx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2);
+          ctx.fill();
+          if (!reduced) {
+            fl.y += fl.v;
+            fl.x += fl.drift;
+            if (fl.y > height) {
+              fl.y = -4;
+              fl.x = Math.random() * width;
+            }
+            if (fl.x < 0) fl.x = width;
+            if (fl.x > width) fl.x = 0;
+          }
+        }
+
+        if (!reduced) {
+          tick += 1;
+          sleighX += 1.35;
+          if (sleighX > width + 60) {
+            sleighX = -110;
+          }
+          winterAnimId = requestAnimationFrame(drawScene);
+        }
+      }
+
+      stopWinterAnimation();
+      drawScene();
+    }
+
+    /* =========================
+       STARTBEFEHL
+       ========================= */
+    async function initApp() {
+      await loadState();
+      const cheat = document.getElementById(`cheat-sheet`);
+      if (cheat && appState.cheatSheetOpen) {
+        cheat.classList.add(`is-open`);
+      }
+      renderAll();
+      startTimer();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
